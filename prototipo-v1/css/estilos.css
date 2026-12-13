@@ -1,0 +1,56 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #222;
+    color: #eee;
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+h1 small {
+    font-size: 14px;
+    color: #aaa;
+}
+
+.caja {
+    background: #333;
+    padding: 20px;
+    border-radius: 6px;
+}
+
+.oculto {
+    display: none;
+}
+
+input {
+    padding: 8px;
+    font-size: 16px;
+}
+
+button {
+    padding: 8px 16px;
+    font-size: 16px;
+    margin: 4px 0;
+    cursor: pointer;
+}
+
+#opciones button {
+    display: block;
+    width: 100%;
+    text-align: left;
+}
+
+.quesito {
+    color: #ffde59;
+    font-weight: bold;
+}
+
+.bien {
+    background: #3e8a26;
+    color: #fff;
+}
+
+.mal {
+    background: #8c2f2f;
+    color: #fff;
+}
