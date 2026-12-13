@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz 100% OPTIFINE REAL V1.16.5</title>
+    <link rel="stylesheet" href="css/estilos.css">
+    <script src="js/datos/preguntas.js"></script>
+    <script src="js/modelo/Pregunta.js"></script>
+    <script src="js/modelo/Jugador.js"></script>
+    <script src="js/modelo/Partida.js"></script>
+    <script src="js/almacen/Estadisticas.js"></script>
+    <script src="js/almacen/Almacen.js"></script>
+    <script src="js/ui/Paneles.js"></script>
+    <script src="js/ui/Interfaz.js"></script>
+    <script src="js/app.js"></script>
+</head>
+<body>
+<header class="cabecera">
+    <h1 class="logo">QUIZ 100% <span>OPTIFINE</span> REAL</h1>
+    <p class="version">V1.16.5 · Roboco 1.16.5 JS</p>
+</header>
+
+<main>
+    <section id="pantalla-inicio" class="pantalla activa">
+        <div class="panel">
+            <h2>Nueva partida</h2>
+            <p class="ayuda">Entre 1 y 4 jugadores en el mismo ordenador. Gira la ruleta, acierta y consigue los quesitos.</p>
+            <div id="lista-jugadores" class="lista-jugadores"></div>
+            <button id="btn-anadir-jugador" class="btn btn-secundario" type="button">+ Añadir jugador</button>
+            <label class="campo">Quesitos para ganar
+                <select id="objetivo">
+                    <option value="6">6 (partida completa)</option>
+                    <option value="3">3 (partida rápida)</option>
+                </select>
+            </label>
+            <p id="error-inicio" class="error" role="alert"></p>
+            <div class="botonera">
+                <button id="btn-jugar" class="btn btn-principal" type="button">Jugar</button>
+                <button id="btn-continuar" class="btn" type="button" hidden>Continuar partida</button>
+            </div>
+        </div>
+        <nav class="menu">
+            <button id="btn-ranking" class="btn" type="button">Ranking</button>
+            <button id="btn-estadisticas" class="btn" type="button">Estadísticas</button>
+            <button id="btn-preguntas" class="btn" type="button">Mis preguntas</button>
+        </nav>
+    </section>
+
+    <section id="pantalla-juego" class="pantalla">
+        <div id="marcador" class="marcador"></div>
+        <p id="turno" class="turno"></p>
+        <div class="zona-ruleta">
+            <div class="ruleta-contenedor">
+                <div class="puntero"></div>
+                <div id="ruleta" class="ruleta"></div>
+            </div>
+            <button id="btn-girar" class="btn btn-principal" type="button">Girar ruleta</button>
+        </div>
+        <div id="zona-pregunta" class="panel zona-pregunta" hidden>
+            <span id="etiqueta-categoria" class="etiqueta"></span>
+            <h2 id="texto-pregunta"></h2>
+            <div class="temporizador"><div id="barra-tiempo" class="barra-tiempo"></div></div>
+            <p id="segundos" class="segundos"></p>
+            <div id="opciones" class="opciones"></div>
+            <p id="feedback" class="feedback" role="status"></p>
+            <button id="btn-siguiente" class="btn btn-principal" type="button" hidden>Siguiente</button>
+        </div>
+        <button id="btn-salir" class="btn btn-secundario" type="button">Guardar y salir</button>
+    </section>
+
+    <section id="pantalla-fin" class="pantalla">
+        <div class="panel">
+            <h2 id="titulo-ganador"></h2>
+            <table class="tabla">
+                <thead><tr><th>#</th><th>Jugador</th><th>Quesitos</th><th>Aciertos</th><th>Puntos</th></tr></thead>
+                <tbody id="tabla-final"></tbody>
+            </table>
+            <button class="btn btn-principal volver" type="button">Volver al inicio</button>
+        </div>
+    </section>
+
+    <section id="pantalla-ranking" class="pantalla">
+        <div class="panel">
+            <h2>Ranking (top 10)</h2>
+            <table class="tabla">
+                <thead><tr><th>#</th><th>Jugador</th><th>Puntos</th><th>Quesitos</th><th>Fecha</th></tr></thead>
+                <tbody id="tabla-ranking"></tbody>
+            </table>
+            <div class="botonera">
+                <button class="btn volver" type="button">Volver</button>
+                <button id="btn-borrar-ranking" class="btn btn-peligro" type="button">Borrar ranking y estadísticas</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="pantalla-estadisticas" class="pantalla">
+        <div class="panel">
+            <h2>Estadísticas por jugador</h2>
+            <div id="lista-estadisticas" class="lista-estadisticas"></div>
+            <button class="btn volver" type="button">Volver</button>
+        </div>
+    </section>
+
+    <section id="pantalla-preguntas" class="pantalla">
+        <div class="panel">
+            <h2>Añadir pregunta propia</h2>
+            <form id="form-pregunta" class="form-pregunta" novalidate>
+                <label class="campo">Quesito
+                    <select id="nueva-categoria"></select>
+                </label>
+                <label class="campo">Pregunta
+                    <input id="nueva-texto" type="text" maxlength="200" placeholder="¿Quién ganó el tour de Ubrique en bicicleta?">
+                </label>
+                <fieldset class="nuevas-opciones">
+                    <legend>Opciones (marca la correcta)</legend>
+                    <label><input type="radio" name="correcta" value="0" checked> <input class="nueva-opcion" type="text" maxlength="80" placeholder="Opción A"></label>
+                    <label><input type="radio" name="correcta" value="1"> <input class="nueva-opcion" type="text" maxlength="80" placeholder="Opción B"></label>
+                    <label><input type="radio" name="correcta" value="2"> <input class="nueva-opcion" type="text" maxlength="80" placeholder="Opción C"></label>
+                    <label><input type="radio" name="correcta" value="3"> <input class="nueva-opcion" type="text" maxlength="80" placeholder="Opción D"></label>
+                </fieldset>
+                <p id="error-pregunta" class="error" role="alert"></p>
+                <button class="btn btn-principal" type="submit">Guardar pregunta</button>
+            </form>
+        </div>
+        <div class="panel">
+            <h2>Banco de preguntas</h2>
+            <div id="contador-preguntas" class="contador-preguntas"></div>
+            <h3>Mis preguntas</h3>
+            <ul id="lista-propias" class="lista-propias"></ul>
+            <div class="botonera">
+                <button id="btn-exportar" class="btn" type="button">Exportar JSON</button>
+                <label class="btn">Importar JSON <input id="input-importar" type="file" accept="application/json" hidden></label>
+                <button class="btn volver" type="button">Volver</button>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="pie">Proyecto evolutivo DWEC · Fase 1: JavaScript Vanilla, DOM y localStorage</footer>
+</body>
+</html>
