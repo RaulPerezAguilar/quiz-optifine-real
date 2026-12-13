@@ -5,61 +5,99 @@ Equipo **Roboco 1.16.5 JS**: David (`chideivi`), Jhonal (`maduro`) y Raúl (`rau
 
 ## 1. Descripción de la aplicación
 
-Juego de preguntas por turnos para 1 a 4 jugadores en el mismo ordenador, inspirado en los quesitos clásicos. En cada turno el jugador gira una ruleta que elige uno de los 6 quesitos y responde una pregunta de esa categoría con 4 opciones y 20 segundos.
+Juego de preguntas con los 6 quesitos clásicos: Deportes y ocio, Geografía, Historia, Arte y literatura, Ciencia y naturaleza, y Entretenimiento. El jugador responde preguntas de 4 opciones, suma puntos y consigue un quesito cada vez que acierta en una categoría nueva.
 
-- Si acierta, suma puntos (100 más 5 por cada segundo que le sobre), gana el quesito si aún no lo tenía y sigue jugando.
-- Si falla o se le acaba el tiempo, pasa el turno.
-- Gana quien consigue primero todos los quesitos (6 en partida completa o 3 en partida rápida).
+Las preguntas son nuestras y el 90 % son de coña, con humor de clase (Ubrique, juan carlitos, Mr.Linux, Windows FC…). Solo hay una pregunta seria por quesito.
 
-Las preguntas son nuestras y el 90 % son de coña, con humor de clase (Ubrique, juan carlitos, Mr.Linux, Windows FC…). Solo hay una pregunta seria por quesito. Además, desde la propia app se pueden añadir preguntas nuevas.
+El proyecto tiene dos prototipos de la fase 1 (JavaScript Vanilla, DOM y localStorage), cada uno en su carpeta:
 
-Quesitos: Deportes y ocio, Geografía, Historia, Arte y literatura, Ciencia y naturaleza, y Entretenimiento.
+| | `prototipo-v1` | `prototipo-v2` |
+|---|---|---|
+| Idea | Primera versión mínima jugable | Versión completa de la fase 1 |
+| Jugadores | 1 | De 1 a 4 por turnos |
+| Partida | 10 preguntas al azar | Ruleta de quesitos hasta conseguir 3 o 6 |
+| Preguntas | 18 (3 por quesito) | 60 (10 por quesito) y editor de preguntas propias |
+| Tiempo | Sin límite | 20 s por pregunta, con más puntos si respondes rápido |
+| Código | Funciones y un objeto partida | Clases (`Pregunta`, `Jugador`, `Partida`, `Almacen`…) con atributos privados |
+| localStorage | Récord e historial de las 5 últimas partidas | Ranking top 10, estadísticas por jugador, partida guardada y preguntas propias |
+
+Para probar cualquiera de los dos, abrid su `index.html` en el navegador. No hace falta servidor ni librerías.
 
 ## 2. Funcionalidades
 
-### Fase 1: JavaScript Vanilla, DOM y localStorage (esta entrega)
-- Alta de 1 a 4 jugadores con validación (nombres no vacíos ni repetidos).
-- Ruleta animada de 6 quesitos.
-- Preguntas con opciones desordenadas, temporizador de 20 s y respuesta con ratón o con las teclas 1 a 4.
-- Marcador en vivo con puntos y quesitos de cada jugador.
-- Partida guardada automáticamente: se puede salir y pulsar «Continuar partida».
-- Ranking top 10 guardado en localStorage.
-- Estadísticas por jugador: partidas, victorias, porcentaje de aciertos, media de puntos, y mejor y peor quesito.
-- Editor de preguntas propias: añadir, borrar, exportar e importar en JSON.
-- Banco inicial de 60 preguntas (10 por quesito, 54 de coña y 6 serias).
+### Prototipo v1
+- Pide el nombre del jugador y empieza una partida de 10 preguntas al azar.
+- Cada pregunta indica su quesito; al acertar se suman 100 puntos y se gana el quesito si es nuevo.
+- Marca en verde la respuesta correcta y en rojo la elegida si es incorrecta.
+- Al terminar muestra aciertos, puntos y quesitos, y guarda el récord y el historial en localStorage.
 
-### Fases siguientes
+### Prototipo v2
+- Alta de 1 a 4 jugadores con validación (nombres no vacíos ni repetidos).
+- Ruleta animada que elige el quesito de cada turno.
+- Preguntas con opciones desordenadas, temporizador de 20 s y respuesta con ratón o con las teclas 1 a 4.
+- Puntuación: 100 más 5 por cada segundo que sobra. Si aciertas sigues jugando y si fallas pasa el turno.
+- Marcador en vivo con puntos y quesitos de cada jugador.
+- Partida guardada automáticamente para poder continuarla.
+- Ranking top 10 y estadísticas por jugador (victorias, porcentaje de aciertos, y mejor y peor quesito).
+- Editor de preguntas propias: añadir, borrar, exportar e importar en JSON.
+
+### Fases siguientes del proyecto evolutivo
 | Fase | Tecnología | Qué añadimos |
 |---|---|---|
-| 2 | jQuery + AJAX | Interfaz con jQuery, animaciones y preguntas extra cargadas por AJAX (JSON del proyecto y API pública de trivial). |
+| 2 | jQuery + AJAX | Interfaz con jQuery, animaciones y preguntas extra cargadas por AJAX. |
 | 3 | Node.js | API REST con base de datos: usuarios, preguntas compartidas, ranking global y salas multijugador. |
 | 4 | Angular | SPA en TypeScript con componentes, servicios y RxJS contra la API de Node. |
 
-## 3. Base del proyecto
+## 3. Estructura del proyecto
 
 ```
-index.html
-css/estilos.css
-js/datos/preguntas.js        banco de preguntas y categorías
-js/modelo/Pregunta.js        clase Pregunta (validación y mezcla de opciones)
-js/modelo/Jugador.js         clase Jugador (puntos, quesitos, aciertos)
-js/modelo/Partida.js         clase Partida (turnos, ruleta, reglas)
-js/almacen/Almacen.js        persistencia en localStorage
-js/almacen/Estadisticas.js   cálculo de estadísticas
-js/ui/Interfaz.js            DOM de la partida (ruleta, preguntas, marcador)
-js/ui/Paneles.js             DOM de ranking, estadísticas y editor
-js/app.js                    controlador: une todas las capas
+prototipo-v1/
+  index.html, css/estilos.css
+  js/preguntas.js      banco de 18 preguntas
+  js/juego.js          lógica de la partida
+  js/almacen.js        récord e historial (localStorage)
+  js/interfaz.js       pantallas y eventos (DOM)
+prototipo-v2/
+  index.html, css/estilos.css
+  js/datos/preguntas.js         banco de 60 preguntas y categorías
+  js/modelo/Pregunta.js         clase Pregunta
+  js/modelo/Jugador.js          clase Jugador
+  js/modelo/Partida.js          clase Partida (turnos, ruleta, reglas)
+  js/almacen/Almacen.js         persistencia en localStorage
+  js/almacen/Estadisticas.js    estadísticas
+  js/ui/Interfaz.js             DOM de la partida
+  js/ui/Paneles.js              DOM de ranking, estadísticas y editor
+  js/app.js                     controlador
 ```
 
-Para probarlo, abrid `index.html` en el navegador. No hace falta servidor ni librerías.
+## 4. Reparto del trabajo y qué ha hecho cada rama
 
-## 4. Reparto del trabajo (por capas)
+Nos repartimos el proyecto por capas, y cada persona trabaja en su rama:
 
-| Persona | Rama | Capa | Archivos |
-|---|---|---|---|
-| David | `chideivi` | Datos y lógica del juego | `js/datos/`, `js/modelo/` |
-| Jhonal | `maduro` | Interfaz (DOM) y controlador | `index.html`, `css/`, `js/ui/Interfaz.js`, `js/app.js` |
-| Raúl | `rauchy` | Persistencia, estadísticas y editor | `js/almacen/`, `js/ui/Paneles.js` |
+| Persona | Rama | Capa |
+|---|---|---|
+| David | `chideivi` | Datos (preguntas) y lógica del juego |
+| Jhonal | `maduro` | Interfaz: HTML, CSS, DOM y controlador |
+| Raúl | `rauchy` | Persistencia (localStorage), estadísticas, editor, organización del repo y documentación |
+
+### `chideivi` (David): datos y lógica
+| Prototipo | Archivos | Commits |
+|---|---|---|
+| v1 | `js/preguntas.js`, `js/juego.js` | 18 preguntas de coña (3 por quesito) · Lógica de partida de 10 preguntas con funciones |
+| v2 | `js/datos/preguntas.js`, `js/modelo/Pregunta.js`, `js/modelo/Jugador.js`, `js/modelo/Partida.js` | Banco de 60 preguntas y los 6 quesitos · Clases Pregunta y Jugador con validación · Clase Partida: turnos, ruleta, puntuación y fin de partida · Banco de preguntas al 90 % de coña |
+
+### `maduro` (Jhonal): interfaz
+| Prototipo | Archivos | Commits |
+|---|---|---|
+| v1 | `index.html`, `css/estilos.css`, `js/interfaz.js` | HTML de las 3 pantallas y estilos básicos · Interfaz DOM, marcador y arranque del juego |
+| v2 | `index.html`, `css/estilos.css`, `js/ui/Interfaz.js`, `js/app.js` | Maquetación de las pantallas y estilos · Interfaz de partida: ruleta animada, temporizador y marcador · Controlador de la aplicación |
+
+### `rauchy` (Raúl): persistencia, estadísticas y organización
+| Prototipo | Archivos | Commits |
+|---|---|---|
+| v1 | `js/almacen.js` | Récord e historial de las 5 últimas partidas en localStorage |
+| v2 | `js/almacen/Almacen.js`, `js/almacen/Estadisticas.js`, `js/ui/Paneles.js` | Persistencia en localStorage · Estadísticas por jugador y quesito · Pantallas de ranking, estadísticas y editor de preguntas |
+| Repo | `README.md`, carpetas | Estructura inicial y README · Mover el prototipo a `prototipo-v2` · Documentación de los dos prototipos |
 
 ## 5. Ramas de Git
 
