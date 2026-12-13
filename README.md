@@ -11,7 +11,7 @@ Juego de preguntas por turnos para 1 a 4 jugadores en el mismo ordenador, inspir
 - Si falla o se le acaba el tiempo, pasa el turno.
 - Gana quien consigue primero todos los quesitos (6 en partida completa o 3 en partida rápida).
 
-Las preguntas son nuestras, con humor de clase (Ubrique, juan carlitos, Mr.Linux…) mezclado con preguntas reales. Además, desde la propia app se pueden añadir preguntas nuevas.
+Las preguntas son nuestras y el 90 % son de coña, con humor de clase (Ubrique, juan carlitos, Mr.Linux, Windows FC…). Solo hay una pregunta seria por quesito. Además, desde la propia app se pueden añadir preguntas nuevas.
 
 Quesitos: Deportes y ocio, Geografía, Historia, Arte y literatura, Ciencia y naturaleza, y Entretenimiento.
 
@@ -26,7 +26,7 @@ Quesitos: Deportes y ocio, Geografía, Historia, Arte y literatura, Ciencia y na
 - Ranking top 10 guardado en localStorage.
 - Estadísticas por jugador: partidas, victorias, porcentaje de aciertos, media de puntos, y mejor y peor quesito.
 - Editor de preguntas propias: añadir, borrar, exportar e importar en JSON.
-- Banco inicial de 60 preguntas (10 por quesito).
+- Banco inicial de 60 preguntas (10 por quesito, 54 de coña y 6 serias).
 
 ### Fases siguientes
 | Fase | Tecnología | Qué añadimos |
