@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz OPTIFINE - Prototipo v1</title>
+    <link rel="stylesheet" href="css/estilos.css">
+    <script src="js/preguntas.js"></script>
+    <script src="js/juego.js"></script>
+    <script src="js/almacen.js"></script>
+    <script src="js/interfaz.js"></script>
+</head>
+<body>
+<h1>Quiz OPTIFINE <small>prototipo v1</small></h1>
+
+<div id="inicio" class="caja">
+    <label for="nombre">Tu nombre</label>
+    <input id="nombre" type="text" maxlength="20" placeholder="Rauchy">
+    <button id="btn-empezar">Empezar</button>
+    <p id="record"></p>
+    <h2>Últimas partidas</h2>
+    <ol id="historial"></ol>
+    <button id="btn-borrar">Borrar datos</button>
+</div>
+
+<div id="juego" class="caja oculto">
+    <p id="marcador"></p>
+    <p id="quesito" class="quesito"></p>
+    <h2 id="pregunta"></h2>
+    <div id="opciones"></div>
+    <p id="mensaje"></p>
+    <button id="btn-siguiente" class="oculto">Siguiente</button>
+</div>
+
+<div id="fin" class="caja oculto">
+    <h2>Fin de la partida</h2>
+    <p id="resultado"></p>
+    <button id="btn-volver">Volver al inicio</button>
+</div>
+</body>
+</html>
